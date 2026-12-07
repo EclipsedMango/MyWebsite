@@ -10,6 +10,7 @@ import {
   setTerminalHeight,
   terminalHeight,
   terminalResizing,
+  terminalQueue,
 } from "@/terminaldata.js";
 import { TOOL_STRIP_WIDTH } from "@/navbardata.js";
 import { askViewerMode, setViewerMode, viewerMode, VIEWER_MODES } from "@/viewerdata.js";
@@ -56,6 +57,16 @@ watch(terminalOpen, (open) => {
   if (open && window.innerWidth > 768) {
     nextTick(focusInput);
   }
+});
+
+// Output pushed from elsewhere in the IDE (e.g. running main() from the editor gutter).
+watch(() => terminalQueue.value.length, (length) => {
+  if (!length) {
+    return;
+  }
+
+  history.value.push(...terminalQueue.value.splice(0));
+  scrollToBottom();
 });
 
 const formattedUptime = computed(() => {

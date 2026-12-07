@@ -19,7 +19,7 @@ import { simpleMode } from "@/viewerdata.js";
       </template>
 
       <CodeLine :indent="1"><span class="t-todo">// TODO: describe what I offer.</span></CodeLine>
-      <CodeLine :indent="1">
+      <CodeLine :indent="1" problem="Page not written yet, this site is WIP">
         <span class="t-kw">throw </span><span class="t-type">NotImplemented</span><span class="t-p">(</span><span class="t-str">"This site is WIP, so this page has not been made yet!"</span><span class="t-p">);</span>
       </CodeLine>
     </CodeFold>

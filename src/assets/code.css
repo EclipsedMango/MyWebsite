@@ -1,6 +1,6 @@
 :root {
   --code-font: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
-  --code-size: 16px;
+  --code-size: 18px;
   --code-line: 27px;
   --code-indent: 4ch;
   --code-gutter: 72px;
@@ -10,16 +10,26 @@
   --code-fn: #51abef;
   --code-str: #89ca78;
   --code-num: #d19960;
-  --code-com: #5c636e;
+  --code-com: #7f848e;
   --code-type: #e5be70;
   --code-punct: #e8b936;
   --code-var: #a9b7c6;
-  --code-param: #7a828e;
+  --code-param: #9aa1ac;
   --code-mac: #b3ae60;
   --code-hl: #039393;
 
   --code-gutter-bg: #1e1e1e;
-  --code-caret-row: rgba(255, 255, 255, 0.045);
+  --code-line-number: rgba(235, 235, 235, 0.32);
+  --code-hover-row: rgba(255, 255, 255, 0.022);
+  --code-caret-row: rgba(255, 255, 255, 0.05);
+  --code-flash-row: rgba(3, 169, 175, 0.22);
+  --code-match: rgba(81, 171, 239, 0.2);
+  --code-match-border: rgba(81, 171, 239, 0.55);
+
+  --code-warning: #e5be70;
+  --code-error: #f06262;
+  --code-warning-row: rgba(229, 190, 112, 0.045);
+  --code-error-row: rgba(240, 98, 98, 0.06);
 
   --code-inlay-bg: #232323;
   --code-inlay-label-bg: #2a2a2a;
@@ -33,7 +43,7 @@
 .t-fn { color: var(--code-fn); }
 .t-str { color: var(--code-str); }
 .t-num { color: var(--code-num); }
-.t-com { color: var(--code-com); }
+.t-com { color: var(--code-com); font-style: italic; }
 .t-type { color: var(--code-type); }
 .t-p { color: var(--code-punct); }
 .t-var { color: var(--code-var); }
@@ -69,3 +79,16 @@
 }
 
 .t-todo { color: #a8c023; }
+
+.t-match {
+  border-radius: 2px;
+  background-color: var(--code-match);
+  box-shadow: 0 0 0 2px var(--code-match-border);
+}
+
+.editor-lines .t-var,
+.editor-lines .t-type,
+.editor-lines .t-fn,
+.editor-lines .t-param {
+  cursor: pointer;
+}

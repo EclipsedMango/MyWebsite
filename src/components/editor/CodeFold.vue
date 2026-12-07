@@ -1,19 +1,37 @@
 <script setup>
-import { ref } from "vue";
+import { inject, provide, ref } from "vue";
 import CodeLine from "@/components/editor/CodeLine.vue";
+import { FOLD_KEY } from "@/components/editor/editorkeys.js";
 
 const props = defineProps({
   indent: { type: Number, default: 0 },
   run: { type: Boolean, default: false },
+  runOutput: { type: Array, default: () => [] },
   tail: { type: String, default: "}" },
   startOpen: { type: Boolean, default: true },
 });
 
 const open = ref(props.startOpen);
+
+const parentFold = inject(FOLD_KEY, null);
+
+provide(FOLD_KEY, {
+  expand() {
+    open.value = true;
+    parentFold?.expand();
+  },
+});
 </script>
 
 <template>
-  <CodeLine :indent="indent" :run="run" fold :folded="!open" @toggle="open = !open">
+  <CodeLine
+    :indent="indent"
+    :run="run"
+    :run-output="runOutput"
+    fold
+    :folded="!open"
+    @toggle="open = !open"
+  >
     <slot name="head"></slot>
     <template v-if="!open">
       <span class="fold-chip" title="Expand" @click.stop="open = true">...</span>
