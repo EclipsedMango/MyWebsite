@@ -36,11 +36,11 @@ import LinkedinIcon from "@/components/Icons/LinkedinIcon.vue";
         <p>I'm Michael Iordanou, a graphics programmer.</p>
         <p>
           If you want to learn more about me, head over to
-          <RouterLink to="/about-me" class="simple-link">AboutMe.vue</RouterLink>.
+          <RouterLink to="/about-me" class="simple-link">AboutMe.cpp</RouterLink>.
         </p>
         <p>
-          To see my projects open <RouterLink to="/projects" class="simple-link">Projects.vue</RouterLink>,
-          or to contact me open <RouterLink to="/contact" class="simple-link">Contact.vue</RouterLink>.
+          To see my projects open <RouterLink to="/projects" class="simple-link">Projects.cpp</RouterLink>,
+          or to contact me open <RouterLink to="/contact" class="simple-link">Contact.cpp</RouterLink>.
         </p>
       </section>
 

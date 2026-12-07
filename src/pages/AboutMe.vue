@@ -9,7 +9,7 @@ import { simpleMode } from "@/viewerdata.js";
 <template>
   <SimpleAboutMe v-if="simpleMode"></SimpleAboutMe>
 
-  <CodeEditor v-else :path="['src', 'pages', 'AboutMe.vue']">
+  <CodeEditor v-else :path="['src', 'pages', 'AboutMe.cpp']">
     <CodeLine><span class="t-mac">#include</span> <span class="t-str">&lt;michael/about_me.h&gt;</span></CodeLine>
     <CodeLine></CodeLine>
 

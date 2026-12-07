@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-export const terminalOpen = ref(true);
+export const terminalOpen = ref(false);
 
 export const TERMINAL_HEIGHT = 365;
 export const MIN_TERMINAL_HEIGHT = 110;

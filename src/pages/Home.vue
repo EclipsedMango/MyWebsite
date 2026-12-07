@@ -11,7 +11,7 @@ import { simpleMode } from "@/viewerdata.js";
 <template>
   <SimpleHome v-if="simpleMode"></SimpleHome>
 
-  <CodeEditor v-else :path="['src', 'pages', 'Home.vue']">
+  <CodeEditor v-else :path="['src', 'pages', 'Home.cpp']">
     <CodeLine><span class="t-mac">#include</span> <span class="t-str">&lt;michael/website.h&gt;</span></CodeLine>
     <CodeLine><span class="t-kw">using namespace</span> <span class="t-var">michael</span><span class="t-p">;</span></CodeLine>
     <CodeLine></CodeLine>
@@ -59,25 +59,6 @@ import { simpleMode } from "@/viewerdata.js";
           >open</a><span class="t-p">();</span>
           <span class="t-com"> // cool custom engine in opengl, it still needs some work</span>
         </CodeLine>
-
-        <CodeInlay :indent="2" label="Mango Engine - C++ Custom engine built on OpenGL">
-          <div class="project-card">
-            <CubeIcon class="project-card-icon"></CubeIcon>
-            <div class="project-copy">
-              <p>
-                This is a cool custom engine project heavily leaning into graphics, its built on OpenGL and C++ and is still a work in progress.
-              </p>
-              <p>
-                <a
-                  href="https://github.com/EclipsedMango/MangoEngine"
-                  target="_blank"
-                  rel="noopener"
-                  class="code-link"
-                >github.com/EclipsedMango/MangoEngine</a>
-              </p>
-            </div>
-          </div>
-        </CodeInlay>
       </CodeFold>
 
       <CodeLine :indent="1"></CodeLine>
