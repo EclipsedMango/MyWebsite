@@ -55,11 +55,15 @@ function columnAt(event, contentEl, indent) {
     return indent * INDENT_SIZE + 1;
   }
 
-  const range = document.createRange();
-  range.setStart(contentEl, 0);
-  range.setEnd(node, offset);
+  try {
+    const range = document.createRange();
+    range.setStart(contentEl, 0);
+    range.setEnd(node, offset);
 
-  return indent * INDENT_SIZE + range.toString().replace(/\s+/g, " ").trimStart().length + 1;
+    return indent * INDENT_SIZE + range.toString().replace(/\s+/g, " ").trimStart().length + 1;
+  } catch {
+    return indent * INDENT_SIZE + 1;
+  }
 }
 
 function focusLine(uid, rowEl, contentEl, indent, event) {
