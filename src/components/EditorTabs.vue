@@ -62,32 +62,39 @@ function close(tab) {
 </script>
 
 <template>
-  <div class="editor-tabs" role="tablist" aria-label="Open pages" @dragover.prevent @drop.prevent>
-    <div
-      v-for="(tab, index) in openTabs"
-      :key="tab.route"
-      class="editor-tab"
-      :class="{ active: tab.route === activeTabRoute, dragging: dragging && index === dragIndex }"
-      role="tab"
-      tabindex="0"
-      draggable="true"
-      :aria-selected="tab.route === activeTabRoute"
-      :title="tab.path"
-      @dragstart="onDragStart($event, index)"
-      @dragover="onDragOver($event, index)"
-      @dragend="onDragEnd"
-      @drop.prevent="onDragEnd"
-      @click="selectTab(tab)"
-      @keydown.enter.prevent="selectTab(tab)"
-      @keydown.delete.prevent="close(tab)"
-      @mouseup.middle.prevent="close(tab)"
-    >
-      <component :is="iconForFile(tab.name)" class="tab-icon"></component>
-      <span class="tab-label">{{ tab.name }}</span>
-      <button class="tab-close" type="button" :title="`Close ${tab.name}`" @click.stop="close(tab)">
-        <XIcon></XIcon>
-      </button>
+  <div class="editor-main-tabs">
+    <div class="editor-tabs" role="tablist" aria-label="Open pages" @dragover.prevent @drop.prevent>
+      <div
+          v-for="(tab, index) in openTabs"
+          :key="tab.route"
+          class="editor-tab"
+          :class="{ active: tab.route === activeTabRoute, dragging: dragging && index === dragIndex }"
+          role="tab"
+          tabindex="0"
+          draggable="true"
+          :aria-selected="tab.route === activeTabRoute"
+          :title="tab.path"
+          @dragstart="onDragStart($event, index)"
+          @dragover="onDragOver($event, index)"
+          @dragend="onDragEnd"
+          @drop.prevent="onDragEnd"
+          @click="selectTab(tab)"
+          @keydown.enter.prevent="selectTab(tab)"
+          @keydown.delete.prevent="close(tab)"
+          @mouseup.middle.prevent="close(tab)"
+      >
+        <component :is="iconForFile(tab.name)" class="tab-icon"></component>
+        <span class="tab-label">{{ tab.name }}</span>
+        <button class="tab-close" type="button" :title="`Close ${tab.name}`" @click.stop="close(tab)">
+          <XIcon></XIcon>
+        </button>
+      </div>
     </div>
+    <a href="/MyResume.pdf" target="_blank" class="tab-resume-div">
+      <div class="simple-link">
+        Resume
+      </div>
+    </a>
   </div>
 </template>
 
@@ -100,24 +107,20 @@ function close(tab) {
   flex: 0 0 auto;
   min-height: 57px;
 
-  background-color: var(--ide-bar);
-  border-top: 4px solid var(--ide-border);
-  border-bottom: 4px solid var(--ide-border);
-
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-.editor-tabs::-webkit-scrollbar {
+.editor-main-tabs::-webkit-scrollbar {
   height: 6px;
 }
 
-.editor-tabs::-webkit-scrollbar-thumb {
+.editor-main-tabs::-webkit-scrollbar-thumb {
   background-color: var(--ide-scrollbar);
   border-radius: 3px;
 }
 
-.editor-tabs::-webkit-scrollbar-track {
+.editor-main-tabs::-webkit-scrollbar-track {
   background: transparent;
 }
 
@@ -187,6 +190,32 @@ function close(tab) {
   cursor: pointer;
   opacity: 0;
   transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.tab-resume-div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 20px 10px 10px;
+
+  font-size: 20px;
+}
+
+.editor-main-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 0 0 auto;
+  min-height: 57px;
+
+  background-color: var(--ide-bar);
+  border-top: 4px solid var(--ide-border);
+  border-bottom: 4px solid var(--ide-border);
+
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .editor-tab:hover .tab-close,
