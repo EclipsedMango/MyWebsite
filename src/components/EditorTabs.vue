@@ -90,7 +90,7 @@ function close(tab) {
         </button>
       </div>
     </div>
-    <a href="/MyResume.pdf" target="_blank" class="tab-resume-div">
+    <a href="/Michael-Iordanou-Resume.pdf" target="_blank" class="tab-resume-div">
       <div class="simple-link">
         Resume
       </div>
