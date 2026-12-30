@@ -14,7 +14,7 @@ const route = useRoute();
         It may have been renamed, or the link that brought you here might be out of date.
       </p>
       <p class="simple-note">
-        Try the list of pages on the left, or go <RouterLink to="/" class="simple-link">home</RouterLink>.
+        Try the folder menu on the left, or go <RouterLink to="/" class="simple-link">home</RouterLink>.
       </p>
     </section>
   </SimplePage>

@@ -2,6 +2,7 @@
 import SimplePage from "@/components/SimplePage.vue";
 import GithubIcon from "@/components/Icons/GithubIcon.vue";
 import LinkedinIcon from "@/components/Icons/LinkedinIcon.vue";
+import { navBarCollapsed } from "@/navbardata.js";
 </script>
 
 <template>
@@ -24,7 +25,7 @@ import LinkedinIcon from "@/components/Icons/LinkedinIcon.vue";
 
       <section class="simple-panel banner-copy">
         <p>Welcome to my website. Have a look around and see if you can find some easter eggs.</p>
-        <p class="simple-muted">You can navigate the website through the list on the left.</p>
+        <p class="simple-muted">{{ navBarCollapsed ? "Tap the folder icon on the left to see every page." : "You can navigate the website through the list on the left." }}</p>
       </section>
     </div>
 

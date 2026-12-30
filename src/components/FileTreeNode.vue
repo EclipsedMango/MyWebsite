@@ -4,6 +4,7 @@ import { RouterLink, useRoute } from "vue-router";
 import { isExpanded, toggleFolder } from "@/filetreedata.js";
 import { iconForFile } from "@/fileicons.js";
 import { openTab } from "@/tabsdata.js";
+import { dismissCompactNavBar } from "@/navbardata.js";
 import ChevronIcon from "@/components/Icons/ChevronIcon.vue";
 import FolderIcon from "@/components/Icons/FolderIcon.vue";
 
@@ -54,6 +55,7 @@ function onActivate() {
 
   if (props.node.route) {
     openTab(props.node.route);
+    dismissCompactNavBar();
   }
 }
 </script>

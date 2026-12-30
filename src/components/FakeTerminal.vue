@@ -11,6 +11,7 @@ import {
   terminalHeight,
   terminalResizing,
   terminalQueue,
+  escapeHtml,
 } from "@/terminaldata.js";
 import { TOOL_STRIP_WIDTH } from "@/navbardata.js";
 import { askViewerMode, setViewerMode, viewerMode, VIEWER_MODES } from "@/viewerdata.js";
@@ -216,7 +217,7 @@ const commands = {
   echo: {
     description: 'Displays a STRING of text.',
     execute: () => {
-      pushHistory(command.value.split(' ').slice(1).join(' '));
+      pushHistory(escapeHtml(command.value.trim().split(' ').slice(1).join(' ')));
     }
   },
   cd: {
@@ -226,6 +227,7 @@ const commands = {
 
       if (!targetPath) {
         pushHistory('<span class="text-error">Error:</span> Missing argument. Usage: cd &lt;page_name&gt;');
+        return;
       }
 
       const availableRoutes = router.getRoutes();
@@ -240,7 +242,7 @@ const commands = {
         await new Promise(resolve => setTimeout(resolve, 1000));
         await router.push(destinationRoute.path);
       } else {
-        pushHistory(`<span class="text-error">Error:</span> Page not found: "${targetPath}". Type '<span class="text-success">ls</span>' to see available destinations.`);
+        pushHistory(`<span class="text-error">Error:</span> Page not found: "${escapeHtml(targetPath)}". Type '<span class="text-success">ls</span>' to see available destinations.`);
       }
     }
   },
@@ -264,19 +266,20 @@ const commands = {
         if (target === '/' || target === '*') {
           pushHistory('<span class="text-warning">WARNING:</span> Filesystem integrity compromised. Shutting down...');
           await new Promise(resolve => setTimeout(resolve, 1000));
-          await router.push('/tty')
+          await router.push('/tty');
+          return;
         }
 
         if (router.currentRoute.value.name === target || router.currentRoute.value.path === `/${target}`) {
-          pushHistory(`Removing current page '${target}'... Redirecting to home.`);
+          pushHistory(`Removing current page '${escapeHtml(target)}'... Redirecting to home.`);
           await new Promise(resolve => setTimeout(resolve, 1000));
           await router.push('/');
         } else {
-          pushHistory(`Nothing to do. You are not currently on page '${target}'.`);
+          pushHistory(`Nothing to do. You are not currently on page '${escapeHtml(target)}'.`);
         }
 
       } else {
-        pushHistory(`<span class="text-error">Error:</span> Unknown flag "${flag}". Did you mean -rf?`);
+        pushHistory(`<span class="text-error">Error:</span> Unknown flag "${escapeHtml(flag)}". Did you mean -rf?`);
       }
     }
   },
@@ -290,13 +293,13 @@ const commands = {
       }
 
       try {
-        pushHistory(`Fetching content from ${url}...`);
+        pushHistory(`Fetching content from ${escapeHtml(url)}...`);
         const response = await fetch(url);
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const text = await response.text();
         pushHistory(DOMPurify.sanitize(text));
       } catch (e) {
-        pushHistory(`<span class="text-error">Error</span>: Request failed. ${e.message}`);
+        pushHistory(`<span class="text-error">Error</span>: Request failed. ${escapeHtml(e.message)}`);
       }
     }
   }
@@ -325,7 +328,7 @@ const handleTabComplete = () => {
   if (matches.length === 1) {
     command.value = matches[0] + ' ';
   } else if (matches.length > 1) {
-    pushHistory(`${PROMPT_WRAPPED} <span class="command">${command.value}</span>`);
+    pushHistory(`${PROMPT_WRAPPED} <span class="command">${escapeHtml(command.value)}</span>`);
     pushHistory(matches.join('  '));
     scrollToBottom();
   }
@@ -337,7 +340,7 @@ const handleCommand = () => {
   const input = command.value.trim();
   if (!input) return;
 
-  pushHistory(`${PROMPT_WRAPPED} <span class="command">${input}</span>`);
+  pushHistory(`${PROMPT_WRAPPED} <span class="command">${escapeHtml(input)}</span>`);
 
   commandHistory.value.push(input);
   historyIndex.value = -1;
@@ -346,7 +349,7 @@ const handleCommand = () => {
     handleRedirectConfirmation(input);
   } else {
     const [cmd, ...args] = input.split(' ');
-    const commandHandler = commands[cmd];
+    const commandHandler = Object.hasOwn(commands, cmd) ? commands[cmd] : null;
 
     if (commandHandler) {
       commandHandler.execute(args);
@@ -611,6 +614,7 @@ function clampToViewport() {
 
 .input-line {
   display: flex;
+  flex-wrap: wrap;
 }
 
 .prompt {
@@ -626,6 +630,7 @@ function clampToViewport() {
   font-family: inherit;
   font-size: 15px;
   outline: none;
-  width: 100%;
+  flex: 1 1 140px;
+  min-width: 0;
 }
 </style>

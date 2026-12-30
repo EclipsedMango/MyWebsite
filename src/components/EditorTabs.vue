@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { activeTabRoute, closeTab, moveTab, openTabs } from "@/tabsdata.js";
 import { iconForFile } from "@/fileicons.js";
@@ -17,6 +17,13 @@ function selectTab(tab) {
     router.push(tab.route);
   }
 }
+
+const tabsEl = ref(null);
+
+watch(activeTabRoute, async () => {
+  await nextTick();
+  tabsEl.value?.querySelector(".editor-tab.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+});
 
 const modeSwitchLabel = computed(() => `Switch to ${simpleMode.value ? "code" : "simple"} mode`);
 
@@ -73,7 +80,7 @@ function close(tab) {
 
 <template>
   <div class="editor-main-tabs">
-    <div class="editor-tabs" role="tablist" aria-label="Open pages" @dragover.prevent @drop.prevent>
+    <div ref="tabsEl" class="editor-tabs" role="tablist" aria-label="Open pages" @dragover.prevent @drop.prevent>
       <div
           v-for="(tab, index) in openTabs"
           :key="tab.route"

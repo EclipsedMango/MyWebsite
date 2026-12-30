@@ -5,7 +5,7 @@ import GithubIcon from "@/components/Icons/GithubIcon.vue";
 import LinkedinIcon from "@/components/Icons/LinkedinIcon.vue";
 import MailIcon from "@/components/Icons/MailIcon.vue";
 import LinkFileIcon from "@/components/Icons/LinkFileIcon.vue";
-import { CONTACT_METHODS, CONTACT_STATUS, contactEmail, mailtoLink } from "@/contactdata.js";
+import { CONTACT_METHODS, CONTACT_STATUS, contactEmail, copyValue, mailtoLink } from "@/contactdata.js";
 
 const ICONS = {
   email: MailIcon,
@@ -20,7 +20,7 @@ let copiedTimer = null;
 
 async function copy(method) {
   try {
-    await navigator.clipboard.writeText(method.value);
+    await navigator.clipboard.writeText(copyValue(method));
     copiedId.value = method.id;
     clearTimeout(copiedTimer);
     copiedTimer = setTimeout(() => (copiedId.value = null), 1500);
