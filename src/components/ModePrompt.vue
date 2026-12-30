@@ -14,19 +14,18 @@ import { dismissModePrompt, modePromptOpen, setViewerMode } from "@/viewerdata.j
     <p class="dialog-question">Are you a programmer, or familiar with IDEs?</p>
 
     <div class="dialog-actions">
-      <button class="dialog-button primary" type="button" data-autofocus @click="setViewerMode('ide')">
-        <span class="button-label">Yes, I know my way around</span>
-        <span class="button-hint">I'm cool</span>
-      </button>
-      <button class="dialog-button" type="button" @click="setViewerMode('simple')">
+      <button class="dialog-button primary" type="button" data-autofocus @click="setViewerMode('simple')">
         <span class="button-label">No, keep it simple</span>
         <span class="button-hint">Just get to the point bro</span>
+      </button>
+      <button class="dialog-button" type="button" @click="setViewerMode('ide')">
+        <span class="button-label">Yes, I know my way around</span>
+        <span class="button-hint">I'm cool</span>
       </button>
     </div>
 
     <p class="dialog-footnote">
-      You can switch later with the <span class="dialog-code">mode</span> command in the terminal or the
-      <span class="dialog-code">settings</span> button in the left nav bar.
+      You can switch later with the <span class="dialog-code">Code / Simple</span> button at the top right.
     </p>
   </ModalDialog>
 </template>

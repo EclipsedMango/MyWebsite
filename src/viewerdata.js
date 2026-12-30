@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 const STORAGE_KEY = "viewer-mode";
 
 export const VIEWER_MODES = ["ide", "simple"];
+export const DEFAULT_VIEWER_MODE = "simple";
 
 function readStoredMode() {
   try {
@@ -23,7 +24,7 @@ function writeStoredMode(mode) {
 export const viewerMode = ref(readStoredMode());
 export const modePromptOpen = ref(viewerMode.value === null);
 
-export const simpleMode = computed(() => viewerMode.value === "simple");
+export const simpleMode = computed(() => (viewerMode.value ?? DEFAULT_VIEWER_MODE) === "simple");
 
 export function setViewerMode(mode) {
   if (!VIEWER_MODES.includes(mode)) {
@@ -37,7 +38,7 @@ export function setViewerMode(mode) {
 
 export function dismissModePrompt() {
   if (viewerMode.value === null) {
-    setViewerMode("ide");
+    setViewerMode(DEFAULT_VIEWER_MODE);
     return;
   }
 

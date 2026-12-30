@@ -66,6 +66,7 @@ function trapTab(event) {
       aria-modal="true"
       :aria-labelledby="labelledBy"
       @keydown.tab="trapTab"
+      @mousedown.self="emit('close')"
     >
       <div ref="dialogRef" class="modal-dialog">
         <div class="dialog-bar">

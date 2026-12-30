@@ -1,7 +1,7 @@
 <script setup>
 import ModalDialog from "@/components/ModalDialog.vue";
 import { closeSettings, settingsOpen } from "@/settingsdata.js";
-import { setViewerMode, viewerMode } from "@/viewerdata.js";
+import { DEFAULT_VIEWER_MODE, setViewerMode, viewerMode } from "@/viewerdata.js";
 </script>
 
 <template>
@@ -22,7 +22,7 @@ import { setViewerMode, viewerMode } from "@/viewerdata.js";
         id="setting-view"
         class="setting-select"
         data-autofocus
-        :value="viewerMode ?? 'ide'"
+        :value="viewerMode ?? DEFAULT_VIEWER_MODE"
         @change="setViewerMode($event.target.value)"
       >
         <option value="ide">IDE: code editor</option>

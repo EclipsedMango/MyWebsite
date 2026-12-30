@@ -1,8 +1,12 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { activeTabRoute, closeTab, moveTab, openTabs } from "@/tabsdata.js";
 import { iconForFile } from "@/fileicons.js";
+import { setViewerMode, simpleMode } from "@/viewerdata.js";
+import CodeIcon from "@/components/Icons/CodeIcon.vue";
+import MarkdownFileIcon from "@/components/Icons/MarkdownFileIcon.vue";
+import SimpleViewIcon from "@/components/Icons/SimpleViewIcon.vue";
 import XIcon from "@/components/Icons/XIcon.vue";
 
 const route = useRoute();
@@ -12,6 +16,12 @@ function selectTab(tab) {
   if (tab.route !== route.path) {
     router.push(tab.route);
   }
+}
+
+const modeSwitchLabel = computed(() => `Switch to ${simpleMode.value ? "code" : "simple"} mode`);
+
+function toggleMode() {
+  setViewerMode(simpleMode.value ? "ide" : "simple");
 }
 
 const dragIndex = ref(null);
@@ -90,11 +100,35 @@ function close(tab) {
         </button>
       </div>
     </div>
-    <a href="/Michael-Iordanou-Resume.pdf" target="_blank" class="tab-resume-div">
-      <div class="simple-link">
-        Resume
-      </div>
-    </a>
+    <div class="tab-actions">
+      <a
+          href="/Michael-Iordanou-Resume.pdf"
+          target="_blank"
+          rel="noopener"
+          class="tab-action resume-button"
+          title="Open resume (PDF)"
+          aria-label="Resume (PDF, opens in a new tab)"
+      >
+        <MarkdownFileIcon></MarkdownFileIcon>
+        <span class="action-label">Resume</span>
+      </a>
+      <button
+          class="tab-action mode-switch"
+          type="button"
+          :title="modeSwitchLabel"
+          :aria-label="modeSwitchLabel"
+          @click="toggleMode"
+      >
+        <span class="mode-option" :class="{ active: !simpleMode }">
+          <CodeIcon></CodeIcon>
+          <span class="action-label">Code</span>
+        </span>
+        <span class="mode-option" :class="{ active: simpleMode }">
+          <SimpleViewIcon></SimpleViewIcon>
+          <span class="action-label">Simple</span>
+        </span>
+      </button>
+    </div>
   </div>
 </template>
 
@@ -104,23 +138,23 @@ function close(tab) {
   flex-direction: row;
   align-items: stretch;
 
-  flex: 0 0 auto;
-  min-height: 57px;
+  flex: 1 1 auto;
+  min-width: 0;
 
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-.editor-main-tabs::-webkit-scrollbar {
+.editor-tabs::-webkit-scrollbar {
   height: 6px;
 }
 
-.editor-main-tabs::-webkit-scrollbar-thumb {
+.editor-tabs::-webkit-scrollbar-thumb {
   background-color: var(--ide-scrollbar);
   border-radius: 3px;
 }
 
-.editor-main-tabs::-webkit-scrollbar-track {
+.editor-tabs::-webkit-scrollbar-track {
   background: transparent;
 }
 
@@ -192,30 +226,96 @@ function close(tab) {
   transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 
-.tab-resume-div {
+.tab-actions {
   display: flex;
+  align-items: stretch;
+
+  flex: 0 0 auto;
+}
+
+.tab-action {
+  display: flex;
+  align-items: stretch;
+
+  padding: 0;
+
+  border: none;
+  border-left: 4px solid var(--ide-border);
+  background: none;
+
+  color: var(--ide-text);
+  font-family: "JetBrains Mono", "Roboto Mono", monospace;
+  font-size: 15px;
+  white-space: nowrap;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.tab-action:hover {
+  background-color: var(--ide-hover);
+  color: var(--ide-text-bright);
+}
+
+.tab-action:focus-visible {
+  outline: 1px solid var(--ide-accent);
+  outline-offset: -1px;
+}
+
+.tab-action svg {
+  flex: 0 0 16px;
+
+  color: var(--ide-icon);
+}
+
+.resume-button,
+.mode-option {
   align-items: center;
-  justify-content: center;
+  gap: 6px;
 
-  padding: 10px 20px 10px 10px;
+  padding: 0 14px;
 
-  font-size: 20px;
+  border-bottom: 2px solid transparent;
+}
+
+.mode-option {
+  display: flex;
+
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.mode-option.active {
+  background-color: var(--ide-bg);
+  border-bottom-color: var(--ide-accent);
+
+  color: var(--ide-text-bright);
+}
+
+.tab-action:hover svg,
+.mode-option.active svg {
+  color: var(--ide-text-bright);
 }
 
 .editor-main-tabs {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
 
   flex: 0 0 auto;
-  min-height: 57px;
+  height: 65px;
 
   background-color: var(--ide-bar);
   border-top: 4px solid var(--ide-border);
   border-bottom: 4px solid var(--ide-border);
 
-  overflow-x: auto;
-  overflow-y: hidden;
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .action-label {
+    display: none;
+  }
 }
 
 .editor-tab:hover .tab-close,
